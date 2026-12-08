@@ -25,7 +25,7 @@ function Test-Python {
     try {
         $pythonVersion = & python --version 2>$null
         if ($LASTEXITCODE -eq 0) {
-            Write-Colored "âœ" Python found: $pythonVersion" -Color Green
+            Write-Colored "[OK] Python found: $pythonVersion" -Color Green
             return $true
         }
     }
@@ -34,12 +34,12 @@ function Test-Python {
         try {
             $pythonVersion = & python3 --version 2>$null
             if ($LASTEXITCODE -eq 0) {
-                Write-Colored "âœ" Python found: $pythonVersion" -Color Green
+                Write-Colored "[OK] Python found: $pythonVersion" -Color Green
                 return $true
             }
         }
         catch {
-            Write-Colored "âœ- Python not found. Please install Python $PythonVersion or later." -Color Red
+            Write-Colored "[X] Python not found. Please install Python $PythonVersion or later." -Color Red
             return $false
         }
     }
@@ -62,11 +62,11 @@ function New-VirtualEnvironment {
         if ($LASTEXITCODE -ne 0) {
             throw "Failed to create virtual environment"
         }
-        Write-Colored "âœ" Virtual environment created successfully" -Color Green
+        Write-Colored "[OK] Virtual environment created successfully" -Color Green
         return $true
     }
     catch {
-        Write-Colored "âœ- Failed to create virtual environment: $_" -Color Red
+        Write-Colored "[X] Failed to create virtual environment: $_" -Color Red
         return $false
     }
 }
@@ -112,11 +112,11 @@ function Install-Dependencies {
             }
         }
 
-        Write-Colored "âœ" Dependencies installed successfully" -Color Green
+        Write-Colored "[OK] Dependencies installed successfully" -Color Green
         return $true
     }
     catch {
-        Write-Colored "âœ- Failed to install dependencies: $_" -Color Red
+        Write-Colored "[X] Failed to install dependencies: $_" -Color Red
         return $false
     }
 }
@@ -151,12 +151,12 @@ except ImportError as e:
             throw "Package import test failed"
         }
 
-        Write-Colored "âœ" Installation test passed" -Color Green
+        Write-Colored "[OK] Installation test passed" -Color Green
         Write-Colored $testResult -Color Green
         return $true
     }
     catch {
-        Write-Colored "âœ- Installation test failed: $_" -Color Red
+        Write-Colored "[X] Installation test failed: $_" -Color Red
         return $false
     }
 }
